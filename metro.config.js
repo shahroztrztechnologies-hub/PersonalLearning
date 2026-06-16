@@ -6,6 +6,21 @@ const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
  *
  * @type {import('@react-native/metro-config').MetroConfig}
  */
-const config = {};
+const defaultConfig = getDefaultConfig(__dirname);
 
-module.exports = mergeConfig(getDefaultConfig(__dirname), config);
+const config = {
+  resolver: {
+    // This ensures Metro looks for these extensions in your feature folders
+    sourceExts: [
+      ...defaultConfig.resolver.sourceExts,
+      'jsx',
+      'js',
+      'ts',
+      'tsx',
+      'json',
+    ],
+  },
+  // If you ever use a Monorepo or symlinks, you'd add watchFolders here
+};
+
+module.exports = mergeConfig(defaultConfig, config);
